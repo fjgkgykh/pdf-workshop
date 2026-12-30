@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fjgkgykh.github.io/pdf-workshop/sitemap.xml
