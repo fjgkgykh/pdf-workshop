@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="프로그램 설치 없이 브라우저에서 PDF를 무료로 합치고, 페이지를 추출·정렬·회전하고 PNG 이미지로 변환하세요. 파일은 기기에서 처리됩니다.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#f7f8fc">
+  <link rel="canonical" href="https://fjgkgykh.github.io/pdf-workshop/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="PDF 작업실 | 무료 PDF 도구">
+  <meta property="og:description" content="PDF 합치기, 페이지 추출·정렬·회전, PNG 변환을 브라우저에서 간편하게 처리하세요.">
+  <meta property="og:url" content="https://fjgkgykh.github.io/pdf-workshop/">
+  <title>무료 PDF 합치기·분리·회전·PNG 변환 | PDF 작업실</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "PDF 작업실",
+    "url": "https://fjgkgykh.github.io/pdf-workshop/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko-KR",
+    "description": "브라우저에서 PDF 합치기, 페이지 추출·정렬·회전 및 PNG 변환을 할 수 있는 무료 웹 도구입니다."
+  }
+  </script>
+  <style>
+    :root{color-scheme:light;--bg:#f7f8fc;--surface:#fff;--ink:#172033;--muted:#667085;--line:#e5e9f2;--brand:#3559e8;--brand-dark:#2445c7;--soft:#eef2ff;--good:#087c55;--bad:#b42318;--radius:18px;--shadow:0 12px 32px rgba(22,34,66,.07)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:var(--brand);text-underline-offset:3px}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    .wrap{width:min(100% - 32px,1000px);margin-inline:auto}
+    header{padding:27px 0 18px}
+    .topline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;font-weight:800;font-size:1.1rem}
+    .logo{width:39px;height:39px;border-radius:12px;background:#e84949;color:#fff;display:grid;place-items:center;font-weight:900;box-shadow:0 5px 13px #e8494930}
+    .badge{border:1px solid #cfe9dc;color:var(--good);background:#f0fbf6;padding:5px 10px;border-radius:99px;font-size:.78rem;font-weight:700;white-space:nowrap}
+    .hero{padding:39px 0 27px;text-align:center}
+    h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.16;letter-spacing:-.045em;margin:0 auto 13px;max-width:780px}
+    .lead{font-size:1.04rem;color:var(--muted);max-width:680px;margin:0 auto}
+    .trust{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 17px;color:#526078;font-size:.88rem;margin-top:17px}
+    .trust span{display:inline-flex;align-items:center;gap:6px}
+    .check{color:var(--good);font-weight:900}
+    .app{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:clamp(17px,3vw,28px);margin:16px auto 34px}
+    .app-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:19px}
+    h2{font-size:1.25rem;letter-spacing:-.02em;margin:0}
+    .sub{margin:4px 0 0;color:var(--muted);font-size:.9rem}
+    .drop{border:2px dashed #bdc8e5;background:#fafbff;border-radius:17px;padding:28px 15px;text-align:center;transition:.18s ease;outline:none}
+    .drop.drag{border-color:var(--brand);background:var(--soft)}
+    .upload-icon{width:48px;height:48px;border-radius:15px;background:var(--soft);color:var(--brand);display:grid;place-items:center;margin:0 auto 10px;font-size:1.45rem}
+    .drop strong{display:block;font-size:1.02rem}
+    .drop p{margin:5px 0 14px;color:var(--muted);font-size:.87rem}
+    .primary,.secondary,.quiet{border:0;border-radius:11px;padding:10px 15px;font-weight:750;transition:background .15s,transform .15s}
+    .primary{background:var(--brand);color:#fff}.primary:hover{background:var(--brand-dark)}
+    .secondary{background:#edf1ff;color:#2947c2}.secondary:hover{background:#e1e8ff}
+    .quiet{background:#f2f4f7;color:#475467}.quiet:hover{background:#e8ebf0}
+    button:disabled{opacity:.45;cursor:not-allowed}
+    button:focus-visible,input:focus-visible,select:focus-visible,.drop:focus-visible,a:focus-visible{outline:3px solid #9aafff;outline-offset:2px}
+    .file-area{margin-top:18px}
+    .file-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+    .file-head h3{font-size:.95rem;margin:0}
+    .file-list{display:grid;gap:8px}
+    .empty{padding:16px;border:1px solid var(--line);border-radius:12px;color:var(--muted);text-align:center;font-size:.9rem}
+    .file-row{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;min-width:0}
+    .file-row.active{border-color:#9baeff;background:#f8f9ff}
+    .file-icon{width:34px;height:38px;flex:0 0 34px;border-radius:8px;background:#fff0f0;color:#d53f3f;display:grid;place-items:center;font-size:.72rem;font-weight:900}
+    .file-info{min-width:0;flex:1}.file-name{font-weight:700;font-size:.9rem;overflow-wrap:anywhere}.file-size{color:var(--muted);font-size:.78rem}
+    .file-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+    .small-btn{border:1px solid var(--line);background:#fff;color:#475467;border-radius:9px;padding:6px 9px;font-size:.78rem;font-weight:700}
+    .small-btn[aria-pressed="true"]{border-color:var(--brand);color:var(--brand);background:var(--soft)}
+    .tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+    .tool{border:1px solid var(--line);border-radius:15px;padding:15px;min-width:0;background:#fff}
+    .tool h3{display:flex;align-items:center;gap:8px;font-size:.98rem;margin:0 0 5px}
+    .tool p{font-size:.81rem;color:var(--muted);margin:0 0 12px;min-height:2.5em}
+    .tool .primary{width:100%;margin-top:11px}
+    .field{display:grid;gap:5px;margin-top:9px}
+    .field label{font-size:.8rem;color:#475467;font-weight:700}
+    .field input,.field select{width:100%;min-width:0;border:1px solid #d6dce8;background:#fff;border-radius:9px;padding:9px 10px;color:var(--ink)}
+    .hint{font-size:.75rem;color:var(--muted);margin-top:5px}
+    .status{display:flex;align-items:flex-start;gap:10px;margin-top:16px;padding:12px 14px;background:#f5f7fb;border:1px solid var(--line);border-radius:12px;font-size:.88rem;color:#475467;min-height:48px}
+    .status[data-kind="success"]{background:#f0fbf6;border-color:#ccebdd;color:#086746}
+    .status[data-kind="error"]{background:#fff5f4;border-color:#f5d0cc;color:#a22a22}
+    .status-dot{width:9px;height:9px;border-radius:50%;background:#98a2b3;margin-top:6px;flex:0 0 9px}
+    .status[data-kind="success"] .status-dot{background:#12a36d}.status[data-kind="error"] .status-dot{background:#d92d20}
+    .progress{height:5px;background:#e8ecf4;border-radius:99px;overflow:hidden;margin-top:9px;display:none}.progress.show{display:block}.progress>i{display:block;height:100%;width:0;background:var(--brand);transition:width .2s}
+    .section{padding:12px 0 29px}
+    .section h2{font-size:1.45rem;margin-bottom:9px}
+    .section-intro{color:var(--muted);margin:0 0 17px}
+    .features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .feature{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px}
+    .feature .symbol{font-size:1.35rem}.feature h3{font-size:.95rem;margin:7px 0 3px}.feature p{font-size:.83rem;color:var(--muted);margin:0}
+    .faq{display:grid;gap:9px}
+    details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+    summary{cursor:pointer;font-weight:750;font-size:.92rem}
+    details p{font-size:.87rem;color:var(--muted);margin:9px 0 2px}
+    footer{border-top:1px solid var(--line);padding:22px 0 35px;color:var(--muted);font-size:.8rem;text-align:center}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:680px){.wrap{width:min(100% - 22px,1000px)}header{padding-top:18px}.hero{padding:28px 0 17px}.app{border-radius:18px;padding:15px;margin-top:8px}.tool-grid{grid-template-columns:1fr}.tool p{min-height:0}.features{grid-template-columns:1fr}.file-row{align-items:flex-start}.file-actions{flex-direction:column;align-items:stretch}.small-btn{padding:6px 7px}.badge{font-size:.72rem}.app-head{align-items:center}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <div class="topline">
+      <a class="brand" href="#top" aria-label="PDF 작업실 홈"><span class="logo" aria-hidden="true">PDF</span><span>PDF 작업실</span></a>
+      <span class="badge">무료 · 브라우저에서 처리</span>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="main-title">
+      <h1 id="main-title">필요한 PDF 작업,<br>한곳에서 간편하게</h1>
+      <p class="lead">PDF 합치기, 페이지 추출·순서 변경·회전, PNG 이미지 변환까지. 프로그램 설치 없이 브라우저에서 처리하세요.</p>
+      <div class="trust"><span><b class="check">✓</b> 무료로 사용</span><span><b class="check">✓</b> 별도 회원가입 없음</span><span><b class="check">✓</b> 파일을 서버에 업로드하지 않음</span></div>
+    </section>
+
+    <section class="app" aria-labelledby="workspace-title">
+      <div class="app-head">
+        <div><h2 id="workspace-title">PDF 작업 공간</h2><p class="sub">파일을 추가한 뒤 원하는 작업을 선택하세요.</p></div>
+        <span class="badge">최대 파일당 50MB</span>
+      </div>
+
+      <div class="drop" id="dropzone" role="button" tabindex="0" aria-label="PDF 파일 선택 또는 여기에 드래그 앤 드롭">
+        <div class="upload-icon" aria-hidden="true">↑</div>
+        <strong>PDF 파일을 여기에 놓으세요</strong>
+        <p>여러 파일을 한 번에 추가할 수 있습니다. 파일은 이 브라우저 안에서 처리됩니다.</p>
+        <button class="primary" id="chooseBtn" type="button">PDF 파일 선택</button>
+        <input class="sr-only" id="fileInput" type="file" accept="application/pdf,.pdf" multiple>
+      </div>
+
+      <div class="file-area">
+        <div class="file-head"><h3>추가한 파일 <span id="fileCount">(0)</span></h3><button class="quiet" id="clearBtn" type="button" disabled>모두 지우기</button></div>
+        <div class="file-list" id="fileList"><div class="empty">아직 추가된 PDF가 없습니다.</div></div>
+      </div>
+
+      <div class="tool-grid" aria-label="PDF 도구">
+        <article class="tool">
+          <h3><span aria-hidden="true">▣</span> PDF 합치기</h3>
+          <p>추가한 PDF를 목록 순서대로 하나의 파일로 합칩니다.</p>
+          <button class="primary action-btn" id="mergeBtn" type="button" disabled>PDF 합치기</button>
+        </article>
+        <article class="tool">
+          <h3><span aria-hidden="true">✂</span> 페이지 추출</h3>
+          <p>필요한 페이지만 골라 새로운 PDF로 저장합니다.</p>
+          <div class="field"><label for="extractRange">페이지 번호</label><input id="extractRange" type="text" inputmode="numeric" placeholder="예: 1-3, 5, 8-10"><span class="hint">비워 두면 모든 페이지가 선택됩니다.</span></div>
+          <button class="primary action-btn" id="extractBtn" type="button" disabled>선택한 페이지 추출</button>
+        </article>
+        <article class="tool">
+          <h3><span aria-hidden="true">↕</span> 페이지 순서 변경</h3>
+          <p>입력한 순서대로 페이지를 재배열해 새 PDF를 만듭니다.</p>
+          <div class="field"><label for="orderRange">새 페이지 순서</label><input id="orderRange" type="text" inputmode="numeric" placeholder="예: 3, 1, 2, 4-6"><span class="hint">모든 페이지 번호를 중복 없이 입력하세요.</span></div>
+          <button class="primary action-btn" id="reorderBtn" type="button" disabled>순서 변경</button>
+        </article>
+        <article class="tool">
+          <h3><span aria-hidden="true">⟳</span> 페이지 회전</h3>
+          <p>선택한 페이지 또는 전체 페이지의 방향을 회전합니다.</p>
+          <div class="field"><label for="rotateRange">회전할 페이지</label><input id="rotateRange" type="text" inputmode="numeric" placeholder="예: 1-2, 5 (비우면 전체)"></div>
+          <div class="field"><label for="rotateAngle">회전 각도</label><select id="rotateAngle"><option value="90">시계 방향 90°</option><option value="180">180°</option><option value="270">시계 방향 270°</option></select></div>
+          <button class="primary action-btn" id="rotateBtn" type="button" disabled>페이지 회전</button>
+        </article>
+        <article class="tool">
+          <h3><span aria-hidden="true">▧</span> PDF를 PNG로 변환</h3>
+          <p>선택한 PDF 페이지를 고화질 PNG 이미지로 변환합니다.</p>
+          <div class="field"><label for="pngRange">변환할 페이지</label><input id="pngRange" type="text" inputmode="numeric" placeholder="예: 1-3 (비우면 전체)"><span class="hint">이미지는 ZIP 파일로 묶어 저장합니다. 최대 80페이지까지 한 번에 변환할 수 있습니다.</span></div>
+          <button class="primary action-btn" id="pngBtn" type="button" disabled>PNG 이미지 만들기</button>
+        </article>
+        <article class="tool">
+          <h3><span aria-hidden="true">⌁</span> 사용 방법</h3>
+          <p>파일을 추가하고, 페이지 작업에 사용할 파일을 목록에서 선택하세요. 합치기는 목록의 모든 파일을 사용합니다.</p>
+          <button class="secondary" type="button" id="helpBtn">사용 방법 보기</button>
+        </article>
+      </div>
+
+      <div class="status" id="status" role="status" aria-live="polite"><span class="status-dot" aria-hidden="true"></span><div><span id="statusText">PDF 파일을 추가하면 작업을 시작할 수 있습니다.</span><div class="progress" id="progress"><i id="progressBar"></i></div></div></div>
+    </section>
+
+    <section class="section" aria-labelledby="features-title">
+      <h2 id="features-title">PDF 작업실에서 할 수 있는 일</h2>
+      <p class="section-intro">자주 사용하는 PDF 편집 작업을 별도 프로그램 설치 없이 처리할 수 있습니다.</p>
+      <div class="features">
+        <article class="feature"><div class="symbol" aria-hidden="true">📚</div><h3>PDF 합치기</h3><p>여러 문서를 하나의 PDF로 정리해 보관하거나 제출할 수 있습니다.</p></article>
+        <article class="feature"><div class="symbol" aria-hidden="true">✂️</div><h3>PDF 페이지 추출</h3><p>문서 전체가 아니라 필요한 페이지만 골라 별도 파일로 저장합니다.</p></article>
+        <article class="feature"><div class="symbol" aria-hidden="true">🔄</div><h3>PDF 회전 및 정렬</h3><p>방향이 잘못된 페이지를 회전하고 원하는 순서로 재배열합니다.</p></article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <h2 id="faq-title">자주 묻는 질문</h2>
+      <div class="faq">
+        <details><summary>PDF 파일이 서버로 전송되나요?</summary><p>아니요. PDF 편집과 변환은 사용 중인 브라우저에서 처리됩니다. 단, 기능을 실행할 때 처리 라이브러리를 인터넷에서 불러올 수 있습니다.</p></details>
+        <details><summary>스마트폰에서도 사용할 수 있나요?</summary><p>네. 최신 모바일 브라우저에서 사용할 수 있습니다. 용량이 크거나 페이지가 많은 PDF는 기기의 메모리와 성능에 따라 처리 시간이 길어질 수 있습니다.</p></details>
+        <details><summary>비밀번호가 설정된 PDF도 처리할 수 있나요?</summary><p>현재 버전은 암호가 설정된 PDF를 지원하지 않습니다. 암호를 제거할 수 있는 권한이 있는 문서인지 확인한 뒤 암호가 없는 파일을 사용해 주세요.</p></details>
+        <details><summary>파일 크기나 페이지 수 제한이 있나요?</summary><p>파일당 50MB를 기준으로 안내하며, PNG 일괄 변환은 한 번에 최대 80페이지까지 지원합니다. 실제 처리 가능 범위는 기기의 메모리와 브라우저 환경에 따라 달라질 수 있습니다.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">PDF 작업실 · 무료 PDF 도구 · 파일은 사용자의 브라우저에서 처리됩니다.</div></footer>
+
+  <script>
+  (() => {
+    'use strict';
+    const MAX_FILE_BYTES = 50 * 1024 * 1024;
+    const MAX_FILES = 20;
+    const MAX_PNG_PAGES = 80;
+    const files = [];
+    let activeId = null;
+    let busy = false;
+    const $ = (id) => document.getElementById(id);
+    const els = {
+      input: $('fileInput'), drop: $('dropzone'), list: $('fileList'), count: $('fileCount'),
+      clear: $('clearBtn'), status: $('status'), statusText: $('statusText'), progress: $('progress'), progressBar: $('progressBar')
+    };
+    const formatBytes = (bytes) => bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(0)}KB` : `${(bytes / 1024 / 1024).toFixed(1)}MB`;
+    const activeFile = () => files.find(item => item.id === activeId) || files[0] || null;
+    const setStatus = (message, kind = 'info', percent = null) => {
+      els.status.dataset.kind = kind;
+      els.statusText.textContent = message;
+      els.progress.classList.toggle('show', percent !== null);
+      if (percent !== null) els.progressBar.style.width = `${Math.max(0, Math.min(100, percent))}%`;
+    };
+    const setBusy = (value) => {
+      busy = value;
+      document.querySelectorAll('.action-btn').forEach(button => button.disabled = value || (button.id === 'mergeBtn' ? files.length < 2 : !activeFile()));
+      $('chooseBtn').disabled = value;
+      els.clear.disabled = value || files.length === 0;
+    };
+    const makeId = () => `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    function renderFiles() {
+      els.count.textContent = `(${files.length})`;
+      els.clear.disabled = busy || files.length === 0;
+      $('mergeBtn').disabled = busy || files.length < 2;
+      ['extractBtn','reorderBtn','rotateBtn','pngBtn'].forEach(id => $(id).disabled = busy || files.length === 0);
+      els.list.replaceChildren();
+      if (!files.length) {
+        const empty = document.createElement('div'); empty.className = 'empty'; empty.textContent = '아직 추가된 PDF가 없습니다.'; els.list.append(empty); return;
+      }
+      files.forEach((item, index) => {
+        const row = document.createElement('div'); row.className = `file-row${item.id === activeId ? ' active' : ''}`;
+        const icon = document.createElement('span'); icon.className = 'file-icon'; icon.textContent = 'PDF'; icon.setAttribute('aria-hidden','true');
+        const info = document.createElement('div'); info.className = 'file-info';
+        const name = document.createElement('div'); name.className = 'file-name'; name.textContent = item.file.name;
+        const size = document.createElement('div'); size.className = 'file-size'; size.textContent = `${formatBytes(item.file.size)} · ${index + 1}번째`;
+        info.append(name, size);
+        const actions = document.createElement('div'); actions.className = 'file-actions';
+        const select = document.createElement('button'); select.type='button'; select.className='small-btn'; select.textContent='작업 파일'; select.setAttribute('aria-pressed', String(item.id === activeId)); select.disabled = busy;
+        select.addEventListener('click', () => { activeId = item.id; renderFiles(); setStatus(`작업 파일을 “${item.file.name}”(으)로 선택했습니다.`); });
+        const remove = document.createElement('button'); remove.type='button'; remove.className='small-btn'; remove.textContent='삭제'; remove.setAttribute('aria-label', `${item.file.name} 삭제`); remove.disabled = busy;
+        remove.addEventListener('click', () => { const wasActive = item.id === activeId; files.splice(files.findIndex(x => x.id === item.id), 1); if (wasActive) activeId = files[0]?.id ?? null; renderFiles(); setStatus('파일을 목록에서 삭제했습니다.'); });
+        actions.append(select, remove); row.append(icon, info, actions); els.list.append(row);
+      });
+    }
+    function addFiles(fileList) {
+      const incoming = Array.from(fileList || []);
+      if (!incoming.length) return;
+      let added = 0, skipped = 0;
+      for (const file of incoming) {
+        if (files.length >= MAX_FILES) { skipped++; continue; }
+        const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+        if (!isPdf || file.size === 0 || file.size > MAX_FILE_BYTES) { skipped++; continue; }
+        files.push({ id: makeId(), file }); added++;
+      }
+      if (!activeId && files.length) activeId = files[0].id;
+      renderFiles();
+      setStatus(added ? `${added}개 PDF 파일을 추가했습니다.${skipped ? ` ${skipped}개 파일은 형식, 크기 또는 최대 파일 수 제한으로 제외했습니다.` : ''}` : '추가할 수 있는 PDF가 없습니다. PDF 형식이며 파일당 50MB 이하인지 확인해 주세요.', added ? 'success' : 'error');
+    }
+    function loadScript(src, globalName) {
+      if (window[globalName]) return Promise.resolve(window[globalName]);
+      if (loadScript.cache.has(src)) return loadScript.cache.get(src);
+      const promise = new Promise((resolve, reject) => {
+        const script = document.createElement('script'); script.src = src; script.async = true;
+        script.onload = () => window[globalName] ? resolve(window[globalName]) : reject(new Error('라이브러리를 불러오지 못했습니다.'));
+        script.onerror = () => reject(new Error('필수 라이브러리 다운로드에 실패했습니다. 인터넷 연결을 확인해 주세요.'));
+        document.head.append(script);
+      });
+      loadScript.cache.set(src, promise);
+      promise.catch(() => loadScript.cache.delete(src));
+      return promise;
+    }
+    loadScript.cache = new Map();
+    const getPdfLib = () => loadScript('https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js', 'PDFLib');
+    const getPdfJs = async () => {
+      const lib = await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', 'pdfjsLib');
+      lib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      return lib;
+    };
+    const getZip = () => loadScript('https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js', 'JSZip');
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob); const link = document.createElement('a');
+      link.href = url; link.download = filename; link.style.display = 'none'; document.body.append(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    }
+    function safeBaseName(name) { return name.replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]/g, '_').slice(0, 90) || 'document'; }
+    function parsePages(text, total, allowBlank = true) {
+      const raw = text.trim();
+      if (!raw && allowBlank) return Array.from({length: total}, (_, i) => i);
+      if (!raw) throw new Error('페이지 번호를 입력해 주세요.');
+      const tokens = raw.split(',').map(x => x.trim());
+      if (tokens.some(x => !x)) throw new Error('페이지 번호 형식을 확인해 주세요. 예: 1-3, 5');
+      const result = [];
+      for (const token of tokens) {
+        const match = token.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+        if (!match) throw new Error('페이지 번호 형식이 올바르지 않습니다. 예: 1-3, 5');
+        const start = Number(match[1]), end = Number(match[2] || match[1]);
+        if (start < 1 || end < start || end > total) throw new Error(`페이지 번호는 1부터 ${total} 사이여야 합니다.`);
+        for (let page = start; page <= end; page++) result.push(page - 1);
+      }
+      if (new Set(result).size !== result.length) throw new Error('같은 페이지 번호를 중복해서 입력하지 마세요.');
+      return result;
+    }
+    async function runTask(label, task) {
+      if (busy) return;
+      setBusy(true); setStatus(`${label} 준비 중…`);
+      try { await task(); }
+      catch (error) { console.error(error); setStatus(error?.message || '작업 중 오류가 발생했습니다. PDF 파일을 확인하고 다시 시도해 주세요.', 'error'); }
+      finally { setBusy(false); renderFiles(); }
+    }
+    async function mergePdfs() {
+      await runTask('PDF 합치기', async () => {
+        if (files.length < 2) throw new Error('합치려면 PDF 파일을 2개 이상 추가해 주세요.');
+        const { PDFDocument } = await getPdfLib(); const merged = await PDFDocument.create();
+        for (let i = 0; i < files.length; i++) {
+          setStatus(`PDF 합치는 중… (${i + 1}/${files.length})`, 'info', (i / files.length) * 90);
+          const source = await PDFDocument.load(await files[i].file.arrayBuffer());
+          const pages = await merged.copyPages(source, source.getPageIndices()); pages.forEach(page => merged.addPage(page));
+        }
+        setStatus('완성된 PDF를 저장하는 중…', 'info', 95);
+        const bytes = await merged.save(); downloadBlob(new Blob([bytes], {type:'application/pdf'}), 'merged.pdf');
+        setStatus(`${files.length}개 PDF를 하나로 합쳤습니다. merged.pdf 파일을 저장했습니다.`, 'success', 100);
+      });
+    }
+    async function editPdf(kind) {
+      const item = activeFile(); if (!item) return;
+      const labels = {extract:'페이지 추출', reorder:'페이지 순서 변경', rotate:'페이지 회전'};
+      await runTask(labels[kind], async () => {
+        const { PDFDocument, degrees } = await getPdfLib();
+        const doc = await PDFDocument.load(await item.file.arrayBuffer());
+        const total = doc.getPageCount();
+        if (!total) throw new Error('PDF에서 페이지를 찾지 못했습니다.');
+        if (kind === 'extract') {
+          const indices = parsePages($('extractRange').value, total);
+          const out = await PDFDocument.create(); const pages = await out.copyPages(doc, indices); pages.forEach(p => out.addPage(p));
+          const bytes = await out.save(); downloadBlob(new Blob([bytes], {type:'application/pdf'}), `${safeBaseName(item.file.name)}_pages.pdf`);
+          setStatus(`${indices.length}개 페이지를 추출했습니다.`, 'success', 100);
+        } else if (kind === 'reorder') {
+          const order = parsePages($('orderRange').value, total, false);
+          if (order.length !== total || new Set(order).size !== total) throw new Error(`총 ${total}개 페이지를 각각 한 번씩 입력해야 합니다.`);
+          const out = await PDFDocument.create(); const pages = await out.copyPages(doc, order); pages.forEach(p => out.addPage(p));
+          const bytes = await out.save(); downloadBlob(new Blob([bytes], {type:'application/pdf'}), `${safeBaseName(item.file.name)}_reordered.pdf`);
+          setStatus('페이지 순서를 변경했습니다.', 'success', 100);
+        } else {
+          const indices = parsePages($('rotateRange').value, total);
+          const angle = Number($('rotateAngle').value);
+          indices.forEach(index => { const page = doc.getPage(index); page.setRotation(degrees((page.getRotation().angle + angle) % 360)); });
+          const bytes = await doc.save(); downloadBlob(new Blob([bytes], {type:'application/pdf'}), `${safeBaseName(item.file.name)}_rotated.pdf`);
+          setStatus(`${indices.length}개 페이지를 ${angle}° 회전했습니다.`, 'success', 100);
+        }
+      });
+    }
+    async function convertPng() {
+      const item = activeFile(); if (!item) return;
+      await runTask('PNG 변환', async () => {
+        const pdfjs = await getPdfJs(); const JSZip = await getZip();
+        setStatus('PDF 페이지를 읽는 중…');
+        const data = new Uint8Array(await item.file.arrayBuffer());
+        const pdf = await pdfjs.getDocument({data}).promise;
+        const pages = parsePages($('pngRange').value, pdf.numPages);
+        if (pages.length > MAX_PNG_PAGES) throw new Error(`한 번에 최대 ${MAX_PNG_PAGES}페이지까지 변환할 수 있습니다. 페이지 범위를 나눠서 진행해 주세요.`);
+        const zip = new JSZip(); const base = safeBaseName(item.file.name);
+        for (let i = 0; i < pages.length; i++) {
+          const pageNo = pages[i] + 1;
+          setStatus(`PNG 이미지 생성 중… (${i + 1}/${pages.length})`, 'info', (i / pages.length) * 90);
+          const page = await pdf.getPage(pageNo);
+          const baseViewport = page.getViewport({scale:1.5});
+          const scale = Math.min(1, 2200 / Math.max(baseViewport.width, baseViewport.height));
+          const viewport = page.getViewport({scale:1.5 * scale});
+          const canvas = document.createElement('canvas'); canvas.width = Math.ceil(viewport.width); canvas.height = Math.ceil(viewport.height);
+          const context = canvas.getContext('2d', {alpha:false});
+          if (!context) throw new Error('이미지 변환용 캔버스를 만들지 못했습니다.');
+          await page.render({canvasContext:context, viewport}).promise;
+          const blob = await new Promise((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('PNG 이미지를 생성하지 못했습니다.')), 'image/png'));
+          zip.file(`${base}_page_${String(pageNo).padStart(3,'0')}.png`, blob);
+          canvas.width = 0; canvas.height = 0; page.cleanup();
+          await new Promise(resolve => setTimeout(resolve, 0));
+        }
+        setStatus('이미지를 ZIP 파일로 묶는 중…', 'info', 95);
+        const zipBlob = await zip.generateAsync({type:'blob'}, meta => setStatus(`ZIP 파일 생성 중… ${Math.round(meta.percent)}%`, 'info', 95 + meta.percent * .05));
+        downloadBlob(zipBlob, `${base}_PNG.zip`);
+        pdf.destroy();
+        setStatus(`${pages.length}페이지를 PNG로 변환했습니다. ZIP 파일을 저장했습니다.`, 'success', 100);
+      });
+    }
+
+    $('chooseBtn').addEventListener('click', () => els.input.click());
+    els.input.addEventListener('change', event => { addFiles(event.target.files); event.target.value = ''; });
+    $('clearBtn').addEventListener('click', () => { files.length = 0; activeId = null; renderFiles(); setStatus('파일 목록을 비웠습니다.'); });
+    $('mergeBtn').addEventListener('click', mergePdfs);
+    $('extractBtn').addEventListener('click', () => editPdf('extract'));
+    $('reorderBtn').addEventListener('click', () => editPdf('reorder'));
+    $('rotateBtn').addEventListener('click', () => editPdf('rotate'));
+    $('pngBtn').addEventListener('click', convertPng);
+    $('helpBtn').addEventListener('click', () => document.querySelector('#features-title').scrollIntoView({behavior:'smooth',block:'start'}));
+    ['dragenter','dragover'].forEach(type => els.drop.addEventListener(type, event => { event.preventDefault(); els.drop.classList.add('drag'); }));
+    ['dragleave','drop'].forEach(type => els.drop.addEventListener(type, event => { event.preventDefault(); els.drop.classList.remove('drag'); }));
+    els.drop.addEventListener('drop', event => addFiles(event.dataTransfer.files));
+    els.drop.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); els.input.click(); } });
+    renderFiles();
+  })();
+  </script>
+</body>
+</html>
